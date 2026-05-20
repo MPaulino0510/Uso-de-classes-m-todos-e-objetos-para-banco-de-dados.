@@ -1,0 +1,130 @@
+namespace classeb
+{
+    internal class Program
+    {
+        static void Main()
+        {
+            Dictionary<string, conta> Banco = new Dictionary<string, conta>();
+            while(true)
+            {
+                Console.Clear();
+                Console.WriteLine("========================");
+                Console.WriteLine("Conta do Bitcoin, digite o valor correspondente:\n1 Para criar conta" +
+                    "\n2 Entrar em conta\n3 Sair");
+                int.TryParse(Console.ReadLine(), out int opcao);
+                switch(opcao)
+                {
+                    case 1:
+                        while(true)
+                        {
+                            Console.Clear();
+                            Console.Write("Escreva o nome da sua conta: ");
+                            string nome = Console.ReadLine();
+                            if (Banco.ContainsKey(nome))
+                            {
+                                Console.WriteLine("Nome de usuário já existente");
+                                Console.ReadKey();
+                            }
+                            else
+                            {
+                                Console.Write("Escreva a senha para a sua conta: ");
+                                string senha = Console.ReadLine();
+                                conta nova = new conta();
+                                nova.Nome = nome;
+                                nova.Senha = senha;
+                                Banco.Add(nome, nova);
+                                Console.WriteLine("Conta criada com sucesso!");
+                                Console.ReadKey();
+                                break;
+                            }
+                        }
+                        break;
+                    case 2:
+                        while (true)
+                        {
+                            Console.Clear();
+                            Console.Write("Digite o nome da sua conta: ");
+                            string nome = Console.ReadLine();
+                            if (!Banco.ContainsKey(nome))
+                            {
+                                Console.WriteLine("Usuário não identificado. Tente novamente");
+                                Console.ReadKey();
+                            }
+                            else
+                            {
+                                conta entrar = Banco[nome];
+                                Console.Write("Digite sua senha: ");
+                                string senha = Console.ReadLine();
+                                if (senha != entrar.Senha)
+                                {
+                                    Console.WriteLine("Senha incorreta! Tente novamente.");
+                                    Console.ReadKey();
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Login realizado com sucesso! ");
+                                    Thread.Sleep(500);
+                                    while (true)
+                                    {
+                                        Console.Clear();
+                                        Console.WriteLine($"Você possui: {entrar.Mostrar()}R$");
+                                        Console.WriteLine("Deseja adicionar mais algum valor? Se sim, digite 1." +
+                                            "\nSe deseja sacar valor digite 2." +
+                                            "\nSe deseja sair, precione qualquer outra tecla.");
+                                        int.TryParse(Console.ReadLine(), out int OPCAO);
+                                        if (OPCAO == 1)
+                                        {
+                                            Console.WriteLine("Digite o quanto quer depositar");
+                                            double.TryParse(Console.ReadLine(), out double moneyP);
+                                            entrar.Depositar(moneyP);
+                                        }
+                                        else if (OPCAO == 2)
+                                        {
+                                            Console.WriteLine("Digite o quanto deseja sacar");
+                                            double.TryParse(Console.ReadLine(), out double moneyN);
+                                            entrar.Sacar(moneyN);
+                                        }
+                                        else
+                                        {
+                                            break;
+                                        }
+                                    }
+                                    Console.ReadKey();
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    default:
+                        break;
+                }
+
+            }
+        }
+    }
+}
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace classeb
+{
+    class conta
+    {
+        public string Nome;
+        public string Senha;
+        private double Dinheiro = 0;
+        public double Mostrar()
+        {
+            return Dinheiro;
+        }
+        public void Depositar(double valor)
+        {
+            Dinheiro += valor;
+        }
+        public void Sacar(double saque)
+        {
+            Dinheiro -= saque;
+        }
+    }
+}
